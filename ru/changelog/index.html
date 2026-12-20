@@ -1,0 +1,1291 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Аддон Blender: грязный экспорт Plasticity / STEP превращается в чистую квад/трис-ретопологию.">
+      
+      
+        <meta name="author" content="poloz">
+      
+      
+        <link rel="canonical" href="https://polozad.github.io/hardcraft-docs/ru/changelog/">
+      
+      
+        <link rel="prev" href="../known-issues/">
+      
+      
+      
+      <link rel="icon" href="../../assets/hc-badge.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Изменения - Hardcraft</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#changelog" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../" title="Hardcraft" class="md-header__button md-logo" aria-label="Hardcraft" data-md-component="logo">
+      
+  <img src="../../assets/hc-badge.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Hardcraft
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Изменения
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="amber"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="amber"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Выберите язык">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../changelog/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ja/changelog/" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="Hardcraft" class="md-nav__button md-logo" aria-label="Hardcraft" data-md-component="logo">
+      
+  <img src="../../assets/hc-badge.svg" alt="logo">
+
+    </a>
+    Hardcraft
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Обзор
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Установка
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Быстрый старт
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Источники CAD
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Режим PATCH
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../curve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Режим CURVE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../buttons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Кнопки во вьюпорте
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Типы заливки
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Справочник
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Справочник
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/keymap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Клавиши
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Настройки
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Неполадки
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Сообщить о проблеме
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-issues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Известные ограничения
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Изменения
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Изменения
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0121-alpha" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.12.1-alpha
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0120-alpha" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.12.0-alpha
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0110-alpha" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.11.0-alpha
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0100-alpha" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.10.0-alpha
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#090-alpha" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.9.0-alpha
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#088-alpha1" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.8.8-alpha.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#087-alpha1" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.8.7-alpha.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#086-alpha1" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.8.6-alpha.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#085-alpha1" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.8.5-alpha.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#080-alpha2" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.8.0-alpha.2
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#080-alpha1" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.8.0-alpha.1
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0121-alpha" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.12.1-alpha
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0120-alpha" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.12.0-alpha
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0110-alpha" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.11.0-alpha
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0100-alpha" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.10.0-alpha
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#090-alpha" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.9.0-alpha
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#088-alpha1" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.8.8-alpha.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#087-alpha1" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.8.7-alpha.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#086-alpha1" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.8.6-alpha.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#085-alpha1" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.8.5-alpha.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#080-alpha2" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.8.0-alpha.2
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#080-alpha1" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.8.0-alpha.1
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Только на английском</p>
+<p>Эта страница пока не переведена. Переведены: обзор, установка, быстрый старт и неполадки.</p>
+</div>
+<p>Newest first: what changed for <strong>you</strong> — workflow, defaults, and what needs
+action on upgrade. Versions before 0.8 are left to the release history.</p>
+<h2 id="0121-alpha">0.12.1-alpha<a class="headerlink" href="#0121-alpha" title="Permanent link">&para;</a></h2>
+<p>The current build — check the
+<a href="https://github.com/polozad/hardcraft-dist/releases/latest">releases page</a> for
+availability.</p>
+<p><strong>Upgrade actions.</strong> A commit no longer marks hard edges inside a UV glue
+group: re-commit a glued target to drop them.</p>
+<ul>
+<li><strong><code>M</code> in PATCH no longer lays one fill</strong> over the selection, and the
+  N-panel <strong>Parts | One</strong> row is gone: merging is UV mode's <code>M</code>, each patch
+  keeping its own fill. A merged fill already in a file still comes apart with
+  <strong>Fill: Parts</strong> or <code>X</code>. <a href="../patch/#merge">Merge</a></li>
+<li><strong>Commit: no hard edges inside a UV glue.</strong> A glued group is one UV shell, so
+  its inner borders stay smooth. A thin part no longer gets false hard edges
+  from its back wall.</li>
+<li><strong>UV glue lays evenly</strong> where a flat patch had a zero-width slit (one piece
+  of the shell came out many times too large).</li>
+<li><strong>UV view resets</strong> after a commit from UV mode: the next session opens in
+  PATCH without island colours.</li>
+<li><strong>Rail loft (ruled walls).</strong> A closed tube with windows or slots lays as a
+  rail loft again, whichever loop the CAD calls outer; an L-shaped slot is
+  held; a region between two stacked windows takes a Connect chain off each
+  window. A tube no longer turns into an hourglass.</li>
+<li><strong>Smart fill loft terminal.</strong> With one <code>D</code> axis lofted, a filleted corner
+  joins its end, so rungs run end to end instead of fanning to the long side.</li>
+</ul>
+<h2 id="0120-alpha">0.12.0-alpha<a class="headerlink" href="#0120-alpha" title="Permanent link">&para;</a></h2>
+<p><strong>Upgrade actions.</strong> A file is converted once, when it opens: splits get new
+names, and a file saved with this version shows no splits in older ones. A
+patch with a side role (Flow / Relief), a core span or an old UV cut seam of
+yours opens <strong>stale</strong> — press <strong>Refresh stale</strong>. Targets made before this
+version keep their span counts; <strong>Re-solve spans</strong> gives them the new counts
+for round arcs. In the HC modes <code>K</code> is now Connect; Blender's knife stays in
+vertex, edge and face modes.</p>
+<ul>
+<li><strong>Viewport buttons.</strong> A row at the bottom of the viewport: the modes and
+  each mode's own tools at the left, the whole-model actions at the right. A
+  button is there only where its key works; the N-panel keeps the settings.
+  <a href="../buttons/">Viewport buttons</a></li>
+<li><strong>Split, reworked.</strong> <code>C</code> works in every HC mode: a click is the free split, a
+  drag is a knife through every built patch it crosses, a tap of Alt splits
+  along a plane. A new split counts its own spans, and a ring re-cuts the wall
+  at every span, so 16 → 32 rounds it. <a href="../curve/#region-split">Region split</a></li>
+<li><strong>Connect (<code>K</code>).</strong> Draws an edge chain inside a built patch, kept through
+  every refill; its ends pin to curves, and <code>G</code> in POINT moves its points.
+  Across a tube, loft, quad grid or ruled wall the chain becomes a row of the
+  fill. <a href="../curve/#draw-connect">Draw connect</a> ·
+  <a href="../fills/#connect-chains-in-a-fill">Chains in a fill</a></li>
+<li><strong>Collapse fillets and chamfers.</strong> Shift+<code>F</code> in PATCH on a fillet or a
+  chamfer turns it back into its sharp edge or corner; the edge is hard at
+  Commit. <a href="../patch/#collapse-a-fillet-or-chamfer">Collapse</a></li>
+<li><strong>Cover between two patches.</strong> Alt+<code>F</code> on a start and an end patch covers the
+  run between them with one patch on their shared CAD surface (STEP).
+  <a href="../patch/#cover-between-two-patches">Cover between</a></li>
+<li><strong>UV mode</strong> (<code>7</code>). Glue patches into one UV island and take them apart, with
+  island colours and a UV checker. <code>M</code> in PATCH now lays one fill over the
+  selection. Commit packs the islands axis-aligned. <strong>Stroke select</strong> picks
+  what the cursor's path crosses. <a href="../patch/#uv-mode">UV mode</a></li>
+<li><strong>Spans.</strong> Round arcs step through 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64, and
+  arcs about one axis share their stations. Ctrl+Shift+Wheel steps V;
+  Shift+RMB opens a span popup at the cursor. A curve of a Smart patch shows the
+  span its fill wants; <strong>Take wish</strong> sets it.
+  <a href="../curve/#spans-and-contour">Spans and contour</a></li>
+<li><strong>Smart fill.</strong> No thin lenses and slivers along the rim; an untouched patch
+  picks its cleanest lattice position; <code>R</code> lays the lattice again at the new
+  angle, and the gizmo arrows run along the lattice. <strong>Altsmart</strong>, an
+  experimental strip fill, sits beside it. <a href="../fills/#smart-fill">Fill types</a></li>
+<li><strong>Auto re-import (STEP).</strong> The target watches its <code>.stp</code> and the HUD shows
+  each save; <strong>Re-import CAD</strong>, or a save with <strong>Auto re-import</strong> on, moves
+  your work onto the edited part and refills the changed patches in one undo
+  step. <a href="../sources/#re-importing-an-edited-cad">Re-importing</a></li>
+<li><strong>STEP import dialog.</strong> Scale x1 / x5 / x10 / Custom and Z-up / Y-up,
+  remembered. <a href="../sources/#tessellation-scale-and-repair">Tessellation and scale</a></li>
+<li><strong>Open edges</strong> shows the retopo's open edges in red, their count on the
+  button. <a href="../buttons/#what-the-buttons-hold">Viewport buttons</a></li>
+<li><strong>Dragging G / R / S / D</strong> on a Smart patch answers about three times faster.</li>
+<li><strong>Removed:</strong> side roles (Flow / Relief), the core span, the UV cut.</li>
+</ul>
+<h2 id="0110-alpha">0.11.0-alpha<a class="headerlink" href="#0110-alpha" title="Permanent link">&para;</a></h2>
+<p><strong>Upgrade actions.</strong> The split keys moved: <code>K</code> is Blender's knife for now, the
+two-point split is gone, a free split is <code>C</code> pressed twice. Cuts made in an
+older version become separate patches once, when the file opens. Re-fill tube
+walls, bores and wrapped Smart walls before you commit: their rims and seam rows
+are laid differently.</p>
+<ul>
+<li><strong>One Split.</strong> <code>C</code> splits by a chord; <code>C</code> twice is the free split (ends on
+  curves, clicks on faces between, Enter); Ctrl snaps an end to a point, without
+  it the end lands where you click. Each side of a split is its own patch.
+  <a href="../curve/#region-split">CURVE</a> · <a href="../curve/#free-split">Free split</a></li>
+<li><strong>Ring split.</strong> <code>C</code> on a tube or a cylinder / cone wall shows a ring; a click
+  makes two bands, each filled as a tube. <code>X</code> does not remove a ring yet —
+  Ctrl+Z right after the click does. <a href="../curve/#ring-split">CURVE</a></li>
+<li><strong>POINT mode</strong> (<code>6</code>): corners and span stations of built patches. <code>C</code> with two
+  or more points selected splits through them; <code>J</code> connects them inside one
+  patch, and the connect is relaid after every refill.
+  <a href="../curve/#point-mode">POINT mode</a> · <a href="../curve/#connect">Connect</a></li>
+<li><strong><code>K</code> is Blender's knife, for now.</strong> A patch it cuts freezes; Reset melts it
+  back. A cut drawn inside one patch that stays parametric, like <code>J</code> between
+  points, is what <code>K</code> is meant to become. <a href="../patch/#freeze-and-reset">PATCH</a></li>
+<li><strong>A middle row on a loft.</strong> Wheel one straight side of a loft: the opposite
+  side follows and the loft gets a row, also where the two profiles differ.</li>
+<li><strong>Parts merge</strong> (PATCH, <code>M</code>) glues a selection into one unit and one UV chart;
+  <strong>Restore</strong> (PATCH, Shift+<code>F</code>) brings back the faces round a feature.</li>
+<li><strong>Opt-in, off by default:</strong> <em>Custom overlay</em> (own wire, fill and colour
+  schemes), <em>Frame by outline</em> (a Smart fill lays along the patch outline),
+  <em>B-spline walls</em> (rail loft on walls the converter types as cylinder or cone).</li>
+<li><strong>Japanese UI</strong> — a technical translation, shown when Blender runs in
+  Japanese. Tooltips are several times shorter in every language.</li>
+<li><strong>STEP converter 1.2.7</strong>: a face the STEP writer split in two is one face
+  again, as in Plasticity; faces the mesher left with holes are closed. An older
+  converter keeps working.</li>
+<li><strong>Faster.</strong> Undo, <code>X</code> and every tweak on a big scene (seconds → tens of
+  milliseconds), the first fill of a big import, CURVE entry and hover, and the
+  wheel on a tube wall with windows (about 5×).</li>
+<li><strong>Fixed.</strong> A wall with windows no longer flips to a dense Smart lattice on
+  every other span count; a patch tuned with D or S keeps its mesh on later
+  rebuilds; Ctrl+Z rolls back spans, strategy, guides and gizmo edits; a span
+  gesture next to a frozen patch refuses instead of cracking the seam; a refusal
+  says why in the HUD.</li>
+</ul>
+<h2 id="0100-alpha">0.10.0-alpha<a class="headerlink" href="#0100-alpha" title="Permanent link">&para;</a></h2>
+<p><strong>Upgrade action: re-fill the neighbours of your covers.</strong> A cover's side is now
+one curve shared with the patches next to it, so those patches change on their
+next rebuild, and a cover over a pocket in a flat face stops sagging into it.
+Re-fill them before you commit. Four switches that were off by default are gone
+— <em>Tangent seams</em>, <em>Feature collar</em>, the automatic support chord and the F3
+operator <em>HC: Density (D)</em>; a saved value is ignored.</p>
+<ul>
+<li><strong>De-feature</strong> (CURVE, Alt+<code>F</code>). Pick the outline curves of a pocket, a notch,
+  a boss or a slot, and it leaves the topology: the face around is built as if it
+  had never been cut. <code>X</code> brings it back. An opening no CAD face covers closes
+  too — the two halves of a split face become one patch, any other flat gap gets
+  a free patch. <a href="../curve/#de-feature">CURVE</a></li>
+<li><strong>Covers are part of the topology.</strong> A cover's side is one curve with its
+  neighbours, a neighbour's corner is woven in (no T-junction), Auto fills a
+  cover by its shape, and built patches may be in the selection.
+  <a href="../patch/#cover-one-patch-over-many">PATCH</a></li>
+<li><strong>Covers on curved faces.</strong> Knurling or grooves on a curved wall go under one
+  cover, which carries the wall on over them with its bend; every fill lays its
+  interior on that surface. For a feature across several faces, Alt+click a face
+  round it and press Alt+<code>F</code>. The brush works on covers.
+  <a href="../patch/#what-the-interior-follows">PATCH</a></li>
+<li><strong>Mirror-X on a cover</strong> (Alt+<code>X</code>), the way a patch mirrors.
+  <a href="../patch/#mirror-x-on-a-cover">PATCH</a></li>
+<li><strong>Join a curve cut in pieces</strong> (CURVE, Shift+<code>F</code>). The pieces become one curve
+  on every patch that shares them, with one span; a patch with a corner at the
+  break keeps it, so the seam stays closed. <code>F</code> takes it apart.
+  <a href="../curve/#joining-a-curve-cut-in-pieces">CURVE</a></li>
+<li><strong>Alt+LMB selects by CAD continuity</strong>: the tangent chain of a curve in CURVE,
+  the smooth region of a face in PATCH. <a href="../curve/#tangent-chains">CURVE</a> ·
+  <a href="../patch/#smooth-regions">PATCH</a></li>
+<li><strong>Fillets that end in a point</strong> are filled as fillets, the middle edge running
+  to the tip. Re-fill such a fillet to get it. <a href="../fills/#fillet-to-a-point">Fills</a></li>
+<li><strong>Commit shading comes from the CAD</strong>: the CAD's sharp edges and smooth shading
+  on every commit, <em>Smooth by Angle</em> is gone. <em>Weighted Normal</em> and <em>UV by
+  hards</em> are options. <a href="../quickstart/#6-commit">Quick start</a></li>
+<li><strong>STEP converter 1.2.5</strong>: a big STEP imports several times faster (a
+  4,400-face part: 45 → 12 s), and a face it could not mesh is named in the
+  import note. An older converter keeps working.</li>
+<li><strong>Faster, and fixed.</strong> Filling a whole STEP import takes half the time; a span
+  notch on a bent tube is ~8× faster. A patch could commit torn into several UV
+  pieces (re-fill it), a finely serrated edge failed to fill, and a fill right
+  after <em>New Target</em> ignored the span analysis. If Blender ever hangs on a
+  Hardcraft action, <code>hardcraft_hang.log</code> records where
+  (<a href="../troubleshooting/#blender-hung-on-a-hardcraft-action">Troubleshooting</a>).</li>
+</ul>
+<h2 id="090-alpha">0.9.0-alpha<a class="headerlink" href="#090-alpha" title="Permanent link">&para;</a></h2>
+<p><strong>Upgrade action: re-fill your cylinders.</strong> Ruled walls are laid by a new kernel,
+so patches built with an earlier version keep their old mesh until you re-fill
+them. Nothing else in a saved file changes.</p>
+<ul>
+<li><strong>Cylinders and cones with cut-outs are lofted, not triangulated.</strong> A ruled
+  wall whose axis the CAD knows is filled by RAILS — pairs of opposite rim
+  stations matched by angle around that axis — and a window, slot or notch cuts
+  into them instead of dropping the whole wall into the general fill. Stacked
+  windows, a wall open at both ends, a slot open at the side and rims with
+  unequal station counts are all handled. A wall the loft refuses now says why
+  in the HUD line instead of silently falling back. Toggle <strong>Rail loft</strong> in
+  <em>Fill options</em> returns the previous behaviour exactly.
+  <a href="../fills/#rail-loft-ruled-walls">Fills</a>.</li>
+<li><strong>The STEP converter ships CAD topology.</strong> Wires with their loop order, edge
+  neighbours, face orientation, exact ellipses, parametric boxes and surface
+  pcurves now reach the addon, and each face carries its STEP entity id — which
+  shows up in <em>Report selected faces</em>, so a complaint about one face traces back
+  to the CAD entity that made it. <strong>Requires the converter shipped with this
+  release</strong>; an older binary keeps working, just without the new channels
+  (<a href="../install/#the-cad-converter-step-only">install</a>).</li>
+<li><strong>Interior vertices can land on the exact CAD surface.</strong> For a patch on one
+  analytic surface (plane, cylinder, cone, sphere, torus) the interior is
+  projected onto the real surface instead of onto the imported triangles. Off by
+  default — <em>Analytic interior</em> in settings. Two more CAD facts are off by
+  default too: <em>Tangent seams</em> and <em>CAD axis</em>.</li>
+<li><strong>Fixes you can feel.</strong> A cut whose end fell between two tolerances vanished
+  without a word — it now either lands or says it cannot; committing a session
+  switches the native Retopology overlay off in every 3D view; a closed CAD
+  spline is no longer laid as a circle; the fill report names which chart it
+  used and why a chart was refused.</li>
+</ul>
+<h2 id="088-alpha1">0.8.8-alpha.1<a class="headerlink" href="#088-alpha1" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>One density law, three presets.</strong> Every span now comes from one number —
+  the silhouette tolerance — and <strong>Low / Mid / High</strong> pick it (0.2 / 0.1 /
+  0.05; <em>Low</em> also caps full rings at 16). The buttons sit under <em>New Target</em>
+  and are chosen <strong>before</strong> the target is made; <em>Save</em> keeps your own point
+  under a name. <a href="../quickstart/#2-create-the-retopo-target">Quick start</a>.</li>
+<li><strong>Spans are solved once per target.</strong> Opposite sides of a grid, the two rims
+  of a tube and the three arcs of a fillet corner get equal counts from one
+  model-wide solve; arcs of one radius share a ring count snapped to
+  4 · 8 · 12 · 16 · 24 · 32 · 48 · 64. Identical fillets get identical spans
+  on every preset. <strong>Re-solve spans</strong> (panel, <em>All</em> / <em>Selection</em>) runs it
+  again with your wheel pins kept.
+  <a href="../patch/#where-density-comes-from">PATCH</a>.</li>
+<li><strong>Straights stay straight.</strong> A straight is 1 span until you wheel it — no
+  fill kernel and no solver changes that. Kernels no longer alter any curve
+  count at all: a patch that cannot grid on the counts it is given bridges or
+  falls to triangles honestly, and one notch on the offending curve is the
+  fix.</li>
+<li><strong>Tubes.</strong> A ring wheel changes only that ring's row; the tube keeps its own
+  count around; the two rims are always equal in the auto fill (the lower one
+  rises). Bent tubes (an elbow, a U) lay their rows along the bend; a cone
+  fills as it is — rims at their own counts, a single transition band at the
+  wide rim. Skirt rows relax in-structure.</li>
+<li><strong>CAD seams of smart-filled walls</strong> show the lattice's row count and lay
+  their banks at it from the first fill — the number on the seam is the
+  geometry; the first notch starts from it.
+  <a href="../curve/#spans-and-contour">CURVE</a>.</li>
+<li><strong>Why this count.</strong> <em>Report selected faces</em> traces each side's span: law →
+  ring share → radius class → solve → override → inherited.
+  <a href="../reporting/">Reporting</a>.</li>
+<li>Faster: target entry 0.7 → 0.14 s on a 400-island part; the G/R/S/D drag on
+  an 11k-triangle smart fill 40 → 7 ms; a smart-fill release frame 138 → 70 ms.</li>
+<li>Settings gone (a stale key in <code>settings.json</code> is ignored):
+  <code>SPAN_SILHOUETTE_LAW</code>, <code>EPS_MAX_FRAC</code>, <code>MAX_SPAN_ANGLE_DEG</code>,
+  <code>ANGLE_SPAN_HYST</code>, <code>STRAIGHT_LEN_SUBDIV_FACTOR</code>, <code>SPAN_DENSITY_CAP</code>,
+  <code>DENSITY_RATIO_CAP</code>. New: <code>RING_PREFERRED_MAX</code> (the preset's ring
+  ceiling), <code>TUBE_RELAX_ITERS</code>.</li>
+<li>Upgrade: existing targets keep the spans they were built with — make a
+  <strong>New Target</strong> to get the solved ones.</li>
+</ul>
+<h2 id="087-alpha1">0.8.7-alpha.1<a class="headerlink" href="#087-alpha1" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Core span on Alt+Wheel.</strong> In CURVE, select the two curves to reduce and
+  wheel: the interior tube's span reads as <strong>core N</strong> on the pair, starts at
+  the pair's own span, only goes down, and fills plain again at the top. The
+  core belongs to the pair — the other pair, <em>Clear</em>, or <code>F</code> start it over.
+  <a href="../curve/">CURVE</a>.</li>
+<li><strong>Problems are said where you look.</strong> A refused gesture (no curve selected,
+  contour on a cut, core span on the wrong selection or on unequal caps) shows
+  as a coloured line in the HUD block on the left for a few seconds; the
+  status bar still logs it.</li>
+<li>Fix: weld preview showed the mirrored ghost as tint only — its wire is back
+  at any distance, and it no longer shows through the part. The
+  <code>SYM_WIRE_CAP_FRAC</code> setting is gone (a stale key in <code>settings.json</code> is
+  ignored).</li>
+<li>Fix: two identical curves contoured by different amounts under Ctrl+Wheel —
+  the contour no longer depends on how the CAD tessellated the curve.</li>
+<li>Fix: turning the <em>Core span</em> knob in the redo popup could crash Blender.</li>
+<li>Fix: <em>Core span</em> on unequal caps used to do nothing silently; it now refuses
+  and says why.</li>
+</ul>
+<h2 id="086-alpha1">0.8.6-alpha.1<a class="headerlink" href="#086-alpha1" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Tessellation is chosen per import.</strong> The <em>Import STEP</em> file dialog carries
+  a <strong>Tessellation</strong> preset (<em>Retopo</em> / <em>Bake</em> / <em>Custom</em>) with the <strong>Chord</strong>
+  and <strong>Angular</strong> numbers behind it; the density an import ran with is
+  stamped on the mesh, and <em>Re-import</em> repeats it instead of silently
+  changing it. <a href="../sources/#tessellation-scale-and-repair">CAD sources</a>.</li>
+<li><strong>Split works on a flat plate with cut-outs</strong> — the ordinary split's auto
+  chord now stops at the hole rims; before, only the vertex-snapped two-point
+  split did anything on a holed plate.</li>
+<li><strong>File → New starts clean.</strong> Every session cache resets with the scene, so
+  re-importing the same STEP after <em>New</em> no longer sees the closed file's
+  state (the Import dialog re-seeds its numbers — the converter used to refuse
+  with <em>"invalid parameter value"</em>). Settings are untouched.</li>
+<li>Fix: on commit, the UV seam of a periodic wall (cylinder, revolved skirt) is
+  one straight rail — it used to zig-zag across neighbouring edges, worst
+  after a section-count tweak.</li>
+</ul>
+<h2 id="085-alpha1">0.8.5-alpha.1<a class="headerlink" href="#085-alpha1" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Copy / paste spans</strong> — Ctrl+<code>C</code> takes the span of the curve (or the U/V of
+  the patch) under the cursor, Ctrl+<code>V</code> sets it on the selection.
+  <a href="../curve/#spans-and-contour">CURVE</a> · <a href="../patch/#spans-across-a-multi-selection">PATCH</a>.</li>
+<li><strong>The flow guide only orients</strong> — <code>W</code> sets the lattice direction and nothing
+  else; it no longer inserts a section or an edge chain. The gesture is no
+  longer fenced by the patch boundary (release anywhere; Ctrl sticks to the
+  nearest vertex on screen). Existing guided patches want a re-fill.</li>
+<li><strong>UV Cut removed</strong> (<a href="../curve/#spans-and-contour">why</a>); a split on a tube is
+  refused with a message instead of silently storing a dead cut; a tube's CAD
+  seam appears in CURVE only once the tube is built.</li>
+<li>Fixes: a wheel on a shared near-straight arc could tear the seam (two
+  registry identities for one edge); boundary rows of bridged patches now land
+  verbatim (welds that were a few nanometres off); the symmetry ghost under
+  weld preview; the frozen tint on n-gons. The span wheel is faster on big
+  models.</li>
+</ul>
+<h2 id="080-alpha2">0.8.0-alpha.2<a class="headerlink" href="#080-alpha2" title="Permanent link">&para;</a></h2>
+<p>A maintenance pass on top of the Cover release:</p>
+<ul>
+<li><strong>Every message is English now</strong> — operator reports, errors and the
+  diagnostic blocks (<em>Copy diagnostics</em> / <em>Copy last error</em>) are readable
+  end to end.</li>
+<li><strong>Re-import CAD works on an empty target</strong> — re-importing a .stp before
+  the first patch was built used to add the new import as a copy and change
+  nothing; the source swap now happens exactly like on a working target.</li>
+<li><strong>CAD Tools 1.1.0 (2026-09-02)</strong> — the converter package attached to the
+  releases was still 1.0.0, speaking protocol 1, while every add-on since
+  0.4.0-alpha.5 needs protocol 2; STEP import failed at the handshake with
+  <em>"CAD converter protocol 1, addon expects 2"</em>. Download the 1.1.0 installer
+  from the release and run it over the old one.</li>
+</ul>
+<h2 id="080-alpha1">0.8.0-alpha.1<a class="headerlink" href="#080-alpha1" title="Permanent link">&para;</a></h2>
+<p>One headline feature, big enough to jump the version.</p>
+<ul>
+<li><strong>Cover</strong> — one live patch over a whole group of surfaces. Select a
+  connected group (a yellow outline previews the perimeter), <strong>Alt+<code>F</code></strong> —
+  the group is covered by a single patch; everything inside the rim,
+  selected or not, is ignored, and the covered surfaces stay untouched
+  underneath. The cover is a real patch afterwards: strategy switch,
+  G/R/S/D, span wheel on its boundary curves, parametric seams to the
+  neighbours; <code>X</code> removes it without a trace, undo works both ways. Built
+  for knurling, engraved detail and gamedev-style decimation of over-cut
+  CAD. Details: <a href="../patch/#cover-one-patch-over-many">PATCH</a>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      GPL-3.0-or-later
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.follow", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

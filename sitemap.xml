@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/buttons/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/buttons/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/changelog/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/changelog/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/changelog/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/changelog/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/curve/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/curve/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/curve/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/curve/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/fills/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/fills/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/fills/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/fills/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/install/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/install/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/install/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/install/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/known-issues/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/known-issues/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/known-issues/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/known-issues/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/patch/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/patch/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/patch/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/patch/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/quickstart/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/quickstart/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/reporting/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/reporting/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/reporting/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/reporting/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/sources/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/sources/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/sources/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/sources/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/troubleshooting/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/troubleshooting/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/reference/keymap/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/reference/keymap/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/reference/keymap/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/reference/keymap/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/reference/settings/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/reference/settings/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/reference/settings/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/reference/settings/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ru/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ru/buttons/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/buttons/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ru/changelog/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/changelog/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/changelog/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/changelog/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ru/curve/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/curve/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/curve/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/curve/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ru/fills/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/fills/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/fills/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/fills/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ru/install/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/install/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/install/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/install/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ru/known-issues/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/known-issues/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/known-issues/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/known-issues/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ru/patch/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/patch/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/patch/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/patch/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ru/quickstart/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/quickstart/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ru/reporting/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/reporting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/reporting/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/reporting/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ru/sources/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/sources/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/sources/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/sources/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ru/troubleshooting/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/troubleshooting/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ru/reference/keymap/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/reference/keymap/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/reference/keymap/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/reference/keymap/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ru/reference/settings/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/reference/settings/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/reference/settings/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/reference/settings/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ja/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ja/buttons/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/buttons/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/buttons/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ja/changelog/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/changelog/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/changelog/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/changelog/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ja/curve/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/curve/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/curve/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/curve/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ja/fills/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/fills/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/fills/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/fills/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ja/install/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/install/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/install/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/install/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ja/known-issues/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/known-issues/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/known-issues/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/known-issues/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ja/patch/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/patch/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/patch/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/patch/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ja/quickstart/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/quickstart/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ja/reporting/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/reporting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/reporting/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/reporting/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ja/sources/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/sources/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/sources/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/sources/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ja/troubleshooting/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/troubleshooting/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/troubleshooting/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ja/reference/keymap/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/reference/keymap/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/reference/keymap/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/reference/keymap/"/>
+    </url>
+    <url>
+        <loc>https://polozad.github.io/hardcraft-docs/ja/reference/settings/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://polozad.github.io/hardcraft-docs/ja/reference/settings/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://polozad.github.io/hardcraft-docs/reference/settings/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://polozad.github.io/hardcraft-docs/ru/reference/settings/"/>
+    </url>
+</urlset>

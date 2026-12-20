@@ -1,0 +1,1111 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Blender add-on that turns dirty Plasticity/STEP CAD exports into clean quad/tri retopology.">
+      
+      
+        <meta name="author" content="poloz">
+      
+      
+        <link rel="canonical" href="https://polozad.github.io/hardcraft-docs/fills/">
+      
+      
+        <link rel="prev" href="../buttons/">
+      
+      
+        <link rel="next" href="../reference/keymap/">
+      
+      
+      <link rel="icon" href="../assets/hc-badge.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Fill types - Hardcraft</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fill-types" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Hardcraft" class="md-header__button md-logo" aria-label="Hardcraft" data-md-component="logo">
+      
+  <img src="../assets/hc-badge.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Hardcraft
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Fill types
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="amber"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="amber"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../ru/fills/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../ja/fills/" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Hardcraft" class="md-nav__button md-logo" aria-label="Hardcraft" data-md-component="logo">
+      
+  <img src="../assets/hc-badge.svg" alt="logo">
+
+    </a>
+    Hardcraft
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Install
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Quick start
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CAD sources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../patch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    PATCH mode
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../curve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CURVE mode
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../buttons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Viewport buttons
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Fill types
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Fill types
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#smart-fill" class="md-nav__link">
+    <span class="md-ellipsis">
+      Smart fill
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Smart fill">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-loft-terminal-rungs" class="md-nav__link">
+    <span class="md-ellipsis">
+      The loft terminal (Rungs)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structured-quad-and-loft" class="md-nav__link">
+    <span class="md-ellipsis">
+      Structured Quad and Loft
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tubes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tubes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rail-loft-ruled-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rail loft — ruled walls
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connect-chains-in-a-fill" class="md-nav__link">
+    <span class="md-ellipsis">
+      Connect chains in a fill
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altsmart-experimental" class="md-nav__link">
+    <span class="md-ellipsis">
+      Altsmart (experimental)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fillet-to-a-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fillet to a point
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#triangles-are-not-a-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Triangles are not a failure
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Reference
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/keymap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Keymap
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Settings
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Reporting a problem
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-issues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Known issues
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Changelog
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#smart-fill" class="md-nav__link">
+    <span class="md-ellipsis">
+      Smart fill
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Smart fill">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-loft-terminal-rungs" class="md-nav__link">
+    <span class="md-ellipsis">
+      The loft terminal (Rungs)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structured-quad-and-loft" class="md-nav__link">
+    <span class="md-ellipsis">
+      Structured Quad and Loft
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tubes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tubes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rail-loft-ruled-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rail loft — ruled walls
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connect-chains-in-a-fill" class="md-nav__link">
+    <span class="md-ellipsis">
+      Connect chains in a fill
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#altsmart-experimental" class="md-nav__link">
+    <span class="md-ellipsis">
+      Altsmart (experimental)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fillet-to-a-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fillet to a point
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#triangles-are-not-a-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Triangles are not a failure
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fill-types">Fill types<a class="headerlink" href="#fill-types" title="Permanent link">&para;</a></h1>
+<p><strong>Auto</strong> picks a fill per patch. To override it, use the fill buttons in PATCH
+(<a href="../buttons/#what-the-buttons-hold">viewport buttons</a>). The same row holds
+<strong>Inset</strong> (<a href="../patch/#fill">Fill</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Builds</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auto</strong></td>
+<td>the best fit below; clears an override</td>
+<td>start here</td>
+</tr>
+<tr>
+<td><strong>Smart fill</strong></td>
+<td>mixed quads and triangles, density from the boundary</td>
+<td>curved and irregular faces, features, cut-outs</td>
+</tr>
+<tr>
+<td><strong>Quad</strong></td>
+<td>a regular quad grid</td>
+<td>clean four-sided curved patches</td>
+</tr>
+<tr>
+<td><strong>Loft</strong></td>
+<td>a quad strip between two sides</td>
+<td>bands and sweeps</td>
+</tr>
+<tr>
+<td><strong>Altsmart</strong></td>
+<td>rows along two long sides (<a href="#altsmart-experimental">experimental</a>)</td>
+<td>long strips, tapers</td>
+</tr>
+</tbody>
+</table>
+<p>Auto also builds <a href="#tubes">tubes</a>, <a href="#rail-loft-ruled-walls">rail lofts</a> and
+<a href="#fillet-to-a-point">fillets to a point</a>. These have no button.</p>
+<div class="admonition note">
+<p class="admonition-title">Auto can change its mind</p>
+<p>Auto judges the result, so a curve tweak can bring back a different fill.
+Pick a fill to keep it; <strong>Auto</strong> releases it.</p>
+</div>
+<p>A picked fill that does not fit the patch says why in the HUD («Loft declined:
+… — fill went …»). Another fill takes the patch and your pick stays stored.</p>
+<p>The boundary is always CAD truth: it lies on the surface at its curves' spans,
+so seams weld exactly. No fill changes a span.</p>
+<h2 id="smart-fill">Smart fill<a class="headerlink" href="#smart-fill" title="Permanent link">&para;</a></h2>
+<p>The universal fill. It lays a lattice of points at the density the boundary
+sets, triangulates, and merges good triangle pairs into quads. Rows line up
+with boundary vertices. Quads fill the middle; triangles go where the density
+changes and around features.</p>
+<p>The lattice keeps at least half a cell away from the outline, so no long thin
+slivers run along the rim. A thin patch can get one row fewer for it. An
+untouched patch also shifts its lattice to where it leaves fewer triangles and
+fans at the rim.</p>
+<p>Steering (<a href="../patch/#smart-fill-knobs-g-r-s-d-and-w">PATCH</a>):</p>
+<ul>
+<li><strong><code>D</code></strong> sets the interior count per axis (<a href="#the-loft-terminal-rungs">its low end</a>).
+  <strong><code>S</code></strong> spreads the nodes without changing the count.</li>
+<li><strong><code>G</code></strong> slides the lattice. <strong><code>R</code></strong> turns it, and the lattice is laid again
+  at the new angle so its rows still reach the walls. On a patch with a split,
+  <code>R</code> is refused: each region has its own frame. The gizmo arrows lie along
+  the lattice.</li>
+<li><strong><code>W</code></strong> draws the flow direction. <strong>Shift+<code>W</code></strong> draws rails that a row must follow.</li>
+<li>In CURVE, the HUD line «Fill wants n · lays m» shows the count Smart fill
+  wants on a selected curve. <strong>Take wish</strong> sets it (<a href="../buttons/">buttons</a>).</li>
+<li><strong>Frame by outline</strong> (<em>Fill options</em>, off by default) lays the lattice along
+  the patch outline instead of the surface's axes. <code>R</code> turns it from there.</li>
+</ul>
+<p>The other <em>Fill options</em> switches are listed in <a href="../reference/settings/">Settings</a>.</p>
+<h3 id="the-loft-terminal-rungs">The loft terminal (Rungs)<a class="headerlink" href="#the-loft-terminal-rungs" title="Permanent link">&para;</a></h3>
+<p>With <strong>Rungs</strong> on (<em>Fill options</em>, on by default), drag one <code>D</code> axis below its
+minimum and <strong>that axis lofts</strong>. The patch gets no interior: the two walls are
+joined rung by rung from each vertex of the sparser wall, and the denser wall's
+extra vertices become triangles. Where a loft would be a guess (end caps,
+corners, a notch mid-wall, an L-shaped rim), the normal fill stays.</p>
+<h2 id="structured-quad-and-loft">Structured Quad and Loft<a class="headerlink" href="#structured-quad-and-loft" title="Permanent link">&para;</a></h2>
+<p>On a clean four-sided curved piece a regular grid beats Smart fill. <strong>Quad</strong>
+builds it from four sides, <strong>Loft</strong> builds a strip between two. Their interior
+comes from the boundary, so they refuse <code>G</code>/<code>R</code>/<code>S</code>/<code>D</code> and the flow guide:
+steer them by spans and contour (<a href="../curve/#spans-and-contour">CURVE</a>). Auto
+picks them only when the result is clean. A loft wall split along its rulings
+keeps its regions lofts.</p>
+<h2 id="tubes">Tubes<a class="headerlink" href="#tubes" title="Permanent link">&para;</a></h2>
+<p>A band between two closed rims fills as a tube: quad rows around it, straight,
+conical or bent.</p>
+<ul>
+<li><strong>Around:</strong> the interior keeps the count the two rims last shared. A rim
+  with a different count gets one transition band beside it. To change the
+  count around, set both rims to the same count.</li>
+<li><strong>Along:</strong> the rows sit at even steps along the profile. Their count is the
+  span of the CAD seam: <strong>V</strong> in PATCH (<a href="../patch/#spans-across-a-multi-selection">spans</a>),
+  or the seam curve in CURVE. <strong>Ctrl+Wheel</strong> on the seam bunches the rows
+  toward the bends. <code>F</code> on the seam spaces them evenly again.</li>
+</ul>
+<h2 id="rail-loft-ruled-walls">Rail loft — ruled walls<a class="headerlink" href="#rail-loft-ruled-walls" title="Permanent link">&para;</a></h2>
+<p>A cylinder or cone wall with a CAD axis that has windows, slots, notches or an
+open side is filled by <strong>rails</strong>. Rim points are paired by angle around the
+axis and joined by long straight edges. A feature <strong>cuts into the rails</strong>
+without breaking the wall. Stacked features and rims of different counts are
+supported. The rail loft also covers each region of a split wall, and each band
+of a ring cut through a wall with windows.</p>
+<p><code>G</code>/<code>R</code>/<code>S</code>/<code>D</code> do not apply to it. When it refuses, the HUD says why and the
+wall gets the normal fill. <strong>Rail loft</strong> (<em>Fill options</em>) turns it off.
+<strong>B-spline walls</strong> (off by default) extends it to B-spline walls that the
+converter reads as cylinders or cones.</p>
+<h2 id="connect-chains-in-a-fill">Connect chains in a fill<a class="headerlink" href="#connect-chains-in-a-fill" title="Permanent link">&para;</a></h2>
+<p>A chain drawn with <code>K</code> or joined with <code>J</code> (<a href="../curve/#draw-connect">CURVE</a>)
+becomes part of the fill where the fill has room for it. The lines next to it
+shift to meet it.</p>
+<table>
+<thead>
+<tr>
+<th>Fill</th>
+<th>The chain becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tube</td>
+<td>rim to rim: a line along the tube</td>
+</tr>
+<tr>
+<td>Loft</td>
+<td>profile to profile: a rung</td>
+</tr>
+<tr>
+<td>Quad</td>
+<td>side to opposite side: a grid line</td>
+</tr>
+<tr>
+<td>Rail loft</td>
+<td>around the axis: a line across the rails; rim to rim: a rail</td>
+</tr>
+<tr>
+<td>Smart fill</td>
+<td>both ends on the outline: a line the lattice keeps clear of, joined by triangles</td>
+</tr>
+<tr>
+<td>Flat</td>
+<td>an edge of the triangulation</td>
+</tr>
+</tbody>
+</table>
+<p>Anywhere else the chain is cut on top of the fill, and the HUD says why. In
+POINT, <code>G</code> on a chain's point refills the patch live. On a rail loft only a
+preview line moves, and the patch refills on release.</p>
+<h2 id="altsmart-experimental">Altsmart (experimental)<a class="headerlink" href="#altsmart-experimental" title="Permanent link">&para;</a></h2>
+<p>An experiment that sits beside Smart fill: Auto never picks it, so compare the
+two on the same patch with the buttons. Rows run along the two long sides, and
+rungs go from station to station between them. Where the strip widens, a new
+row starts mid-strip with one triangle. Where it narrows, rows merge the same
+way.</p>
+<p>It takes a patch whose outline splits into two long opposite sides and two
+ends. An end can be a tip, closed by a cap. Spans stay as they are. It refuses
+a hole, a blob with no two long sides, and a strip too short or too narrow for
+rows.</p>
+<h2 id="fillet-to-a-point">Fillet to a point<a class="headerlink" href="#fillet-to-a-point" title="Permanent link">&para;</a></h2>
+<p>A fillet that runs out to a point keeps its profile lines to the tip, so the
+silhouette holds. Its two sides start with equal spans. It is recognised by
+shape, so it needs no CAD data. A fillet that narrows at <strong>both</strong> ends is not
+handled yet. <code>FILLET_TIP: false</code> in <code>settings.json</code> turns it off.</p>
+<h2 id="triangles-are-not-a-failure">Triangles are not a failure<a class="headerlink" href="#triangles-are-not-a-failure" title="Permanent link">&para;</a></h2>
+<p>Flat faces, features and cut-outs get triangles on purpose. Quads carry a
+curved silhouette; on a flat plate with a bolt hole they only make a worse
+plate. In the edit view a flat patch shows as an n-gon (<strong>Limited dissolve on
+flat</strong>, <em>Fill options</em>, on by default). The committed mesh is triangulated.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      GPL-3.0-or-later
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.top", "navigation.tracking", "toc.follow", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

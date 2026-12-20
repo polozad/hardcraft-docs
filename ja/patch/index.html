@@ -1,0 +1,1559 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Plasticity / STEP の CAD エクスポートを，きれいな四角面/三角形面の リトポロジーに変える Blender アドオン．">
+      
+      
+        <meta name="author" content="poloz">
+      
+      
+        <link rel="canonical" href="https://polozad.github.io/hardcraft-docs/ja/patch/">
+      
+      
+        <link rel="prev" href="../sources/">
+      
+      
+        <link rel="next" href="../curve/">
+      
+      
+      <link rel="icon" href="../../assets/hc-badge.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>PATCH モード - Hardcraft</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#patch-mode" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../" title="Hardcraft" class="md-header__button md-logo" aria-label="Hardcraft" data-md-component="logo">
+      
+  <img src="../../assets/hc-badge.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Hardcraft
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              PATCH モード
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="amber"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="amber"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="言語切り替え">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../patch/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ru/patch/" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="Hardcraft" class="md-nav__button md-logo" aria-label="Hardcraft" data-md-component="logo">
+      
+  <img src="../../assets/hc-badge.svg" alt="logo">
+
+    </a>
+    Hardcraft
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    概要
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    インストール
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    クイックスタート
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CAD ソース
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    PATCH モード
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    PATCH モード
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#select" class="md-nav__link">
+    <span class="md-ellipsis">
+      Select
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Select">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#smooth-regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Smooth regions
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fill" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fill
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cover-one-patch-over-many" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cover — one patch over many
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cover — one patch over many">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cover-between-two-patches" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cover between two patches
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-a-cover-meets-its-neighbours" class="md-nav__link">
+    <span class="md-ellipsis">
+      How a cover meets its neighbours
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-interior-follows" class="md-nav__link">
+    <span class="md-ellipsis">
+      What the interior follows
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mirror-x-on-a-cover" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mirror-X on a cover
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restore-faces-grow-back-over-a-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      Restore — faces grow back over a feature
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Restore — faces grow back over a feature">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#collapse-a-fillet-or-chamfer" class="md-nav__link">
+    <span class="md-ellipsis">
+      Collapse a fillet or chamfer
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smart-fill-knobs-g-r-s-d-and-w" class="md-nav__link">
+    <span class="md-ellipsis">
+      Smart fill knobs: G / R / S / D and W
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Smart fill knobs: G / R / S / D and W">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#g-r-s-d-on-two-or-three-patches" class="md-nav__link">
+    <span class="md-ellipsis">
+      G / R / S / D on two or three patches
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      Merge
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uv-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      UV mode
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-density-comes-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where density comes from
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Where density comes from">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spans-across-a-multi-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Spans across a multi-selection
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#freeze-and-reset" class="md-nav__link">
+    <span class="md-ellipsis">
+      Freeze and Reset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#symmetry-and-weld-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      Symmetry and weld preview
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      Overlay
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-brush-separate-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      The brush (separate tool)
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../curve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CURVE モード
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../buttons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ビューポートボタン
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    フィルの種類
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    リファレンス
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            リファレンス
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/keymap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    キーマップ
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    トラブルシューティング
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    問題の報告
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-issues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    既知の問題
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    変更履歴
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#select" class="md-nav__link">
+    <span class="md-ellipsis">
+      Select
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Select">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#smooth-regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Smooth regions
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fill" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fill
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cover-one-patch-over-many" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cover — one patch over many
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cover — one patch over many">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cover-between-two-patches" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cover between two patches
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-a-cover-meets-its-neighbours" class="md-nav__link">
+    <span class="md-ellipsis">
+      How a cover meets its neighbours
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-interior-follows" class="md-nav__link">
+    <span class="md-ellipsis">
+      What the interior follows
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mirror-x-on-a-cover" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mirror-X on a cover
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restore-faces-grow-back-over-a-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      Restore — faces grow back over a feature
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Restore — faces grow back over a feature">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#collapse-a-fillet-or-chamfer" class="md-nav__link">
+    <span class="md-ellipsis">
+      Collapse a fillet or chamfer
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smart-fill-knobs-g-r-s-d-and-w" class="md-nav__link">
+    <span class="md-ellipsis">
+      Smart fill knobs: G / R / S / D and W
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Smart fill knobs: G / R / S / D and W">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#g-r-s-d-on-two-or-three-patches" class="md-nav__link">
+    <span class="md-ellipsis">
+      G / R / S / D on two or three patches
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      Merge
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uv-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      UV mode
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-density-comes-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where density comes from
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Where density comes from">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spans-across-a-multi-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Spans across a multi-selection
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#freeze-and-reset" class="md-nav__link">
+    <span class="md-ellipsis">
+      Freeze and Reset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#symmetry-and-weld-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      Symmetry and weld preview
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      Overlay
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-brush-separate-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      The brush (separate tool)
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="patch-mode">PATCH mode<a class="headerlink" href="#patch-mode" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">英語のみ</p>
+<p>このページはまだ翻訳されていません．翻訳済み：概要，インストール，クイックスタート，トラブルシューティング，リファレンス．</p>
+</div>
+<p>Press <code>4</code>. PATCH picks surfaces and decides how they are filled.</p>
+<p>A <strong>patch</strong> is one CAD face (or several merged) with its own fill type, density,
+guide and tweaks. All of it is parametric: a re-fill reproduces your changes.</p>
+<h2 id="select">Select<a class="headerlink" href="#select" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gesture</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hover</td>
+<td>highlights the patch under the cursor (not while a tool runs)</td>
+</tr>
+<tr>
+<td><strong>LMB</strong></td>
+<td>selects it, built or not; empty space clears</td>
+</tr>
+<tr>
+<td><strong>Shift+LMB</strong> / <strong>Ctrl+LMB</strong></td>
+<td>toggle: a second click takes it off</td>
+</tr>
+<tr>
+<td><strong>LMB drag</strong></td>
+<td>box-selects whole patches; Shift adds, Ctrl removes. With <strong>Drag: Stroke</strong>, every patch the cursor's path crosses (<a href="../buttons/#stroke-select">Stroke select</a>)</td>
+</tr>
+<tr>
+<td><strong><code>A</code></strong> / <strong>Alt+<code>A</code></strong> / <strong>Ctrl+<code>I</code></strong></td>
+<td>select all / none / invert</td>
+</tr>
+<tr>
+<td><strong>Alt+LMB</strong></td>
+<td>the <strong>smooth region</strong> (<a href="#smooth-regions">below</a>); Shift+Alt adds, Ctrl+Alt removes</td>
+</tr>
+<tr>
+<td><strong>Shift+<code>G</code></strong></td>
+<td>Select Similar: <strong>adds</strong> every patch of the same surface type and size as any selected one (STEP surface types; a patch without one matches by width). Strips match strips, closed walls closed walls; tolerances in <code>F9</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Drag: Box | Stroke</strong> is the first row of N-panel → Hardcraft in every HC mode;
+the same switch is the last button of the viewport bar (lit on Stroke).</p>
+<p>The selection survives <code>F</code>, fill type changes, <code>X</code>, Reset and rebuilds.</p>
+<h3 id="smooth-regions">Smooth regions<a class="headerlink" href="#smooth-regions" title="Permanent link">&para;</a></h3>
+<p><strong>Alt+LMB</strong> takes the patch and everything joined to it by <strong>tangent</strong> CAD edges
+(a fillet with its faces, a run of blends) up to the <strong>hard</strong> edges. Unbuilt
+patches are taken too, so <code>F</code> right after fills the region.</p>
+<h2 id="fill">Fill<a class="headerlink" href="#fill" title="Permanent link">&para;</a></h2>
+<p><strong><code>F</code></strong> builds the selection, or re-fills it if built; with nothing selected,
+the patch under the cursor. Clicking never fills. <strong><code>X</code></strong> deletes the selected
+patches' fill.</p>
+<p><strong>Fill types</strong> (viewport buttons, PATCH's own tools): <strong>Auto</strong>, <strong>Quad</strong>,
+<strong>Loft</strong>, <strong>Smart fill</strong>, <strong>Altsmart</strong> (experimental), <strong>Inset</strong>. The selected
+patch's type is lit. See <a href="../fills/">Fill types</a>. <strong>Inset</strong> lays a quad band
+along the boundary, <em>Band width</em> in <code>F9</code>.</p>
+<p>On the right of the bar: <strong>Fill missing</strong> builds every patch with
+no faces yet; <strong>Refresh stale</strong> rebuilds patches waiting on a changed neighbour
+(<strong>Commit</strong> does it first by itself).</p>
+<h2 id="cover-one-patch-over-many">Cover — one patch over many<a class="headerlink" href="#cover-one-patch-over-many" title="Permanent link">&para;</a></h2>
+<p>Knurling, engraving, a cluster of tiny faces: a <strong>cover</strong> lays ONE live patch
+over the group. Its boundary is the group's outer edge; the patches underneath
+stay untouched and come back when the cover goes.</p>
+<ol>
+<li>Select the patches. A connected group shows a yellow preview outline.</li>
+<li><strong>Alt+<code>F</code></strong>. In a mixed selection the largest connected group is covered;
+   the HUD lists the rest.</li>
+</ol>
+<p>A patch enclosed by the group is covered too. Built patches make way and keep
+their settings; a patch under another cover is refused.</p>
+<p>A cover works like a patch (fill types, G/R/S/D, span wheel, seam weld) and is
+labelled <strong>C1, C2…</strong>. <strong><code>X</code></strong> removes it. <strong>Auto</strong> reads the cover's own shape,
+so it can come back as a loft or a quad grid. Freeze, Inset and Merge refuse a
+cover; Reset on a cover is <code>X</code>.</p>
+<h3 id="cover-between-two-patches">Cover between two patches<a class="headerlink" href="#cover-between-two-patches" title="Permanent link">&para;</a></h3>
+<p>A grooved rod, a serrated cylinder: select the <strong>start</strong> and the <strong>end</strong> patch
+and press <strong>Alt+<code>F</code></strong>. Everything between them becomes one cover lying on the
+CAD surface they share (plane, cylinder or cone): grooves, steps and notches
+are gone, the silhouette is exact, the two patches stay as they are. Two
+closed ends (a rod's caps) give a tube.</p>
+<p>STEP only. With no shared surface, or a face rising above it, Alt+<code>F</code> covers
+as before and the HUD says why.</p>
+<p>A patch beside such a cover takes the cover's straight side as its own
+outline, so its notches go too; <code>X</code> on the cover brings them back. A frozen
+neighbour keeps its notches, and the HUD says so.</p>
+<h3 id="how-a-cover-meets-its-neighbours">How a cover meets its neighbours<a class="headerlink" href="#how-a-cover-meets-its-neighbours" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Its side is one curve</strong>, tuned by one span wheel.</li>
+<li><strong>A neighbour's corner is kept</strong>: a vertex it needs mid-side is woven in, so
+  the seam stays closed.</li>
+<li><strong>Two covers meet at a node</strong> and share an ordinary curve.</li>
+</ul>
+<h3 id="what-the-interior-follows">What the interior follows<a class="headerlink" href="#what-the-interior-follows" title="Permanent link">&para;</a></h3>
+<p>The cover lies on the <strong>skin</strong>: its edge patches plus everything tangent to
+them. A pocket behind a <strong>hard</strong> edge is left out, so the cover lies as if it
+had never been cut: flat on a flat face, bent on a curved wall. When the edge
+patches lie on one CAD surface, the cover lies exactly on it, and a groove
+counts as a feature even where it runs out to the edge. The
+<a href="#the-brush-separate-tool">brush</a> works on a cover.</p>
+<p><strong>A feature across several faces</strong>: Alt+LMB a face around it, then Alt+<code>F</code>. If
+the selection does not enclose the feature, the refusal says which faces to add.
+To remove a feature by its outline, see <a href="../curve/#de-feature">De-feature</a>.</p>
+<h3 id="mirror-x-on-a-cover">Mirror-X on a cover<a class="headerlink" href="#mirror-x-on-a-cover" title="Permanent link">&para;</a></h3>
+<p><strong>Alt+<code>X</code></strong> mirrors a selected cover like a patch; your patches on the other
+side make way until it goes off. Refused, with the reason in the HUD, if the
+cover crosses the plane or the other side holds a cover, a frozen patch or a
+mirror. <code>X</code> removes both sides.</p>
+<h2 id="restore-faces-grow-back-over-a-feature">Restore — faces grow back over a feature<a class="headerlink" href="#restore-faces-grow-back-over-a-feature" title="Permanent link">&para;</a></h2>
+<p><strong>Shift+<code>F</code></strong> does one of two things, by what is selected.</p>
+<p><strong>A ring of faces round a feature</strong>: the CAD edges the feature cut run on across
+it, each face grows over its share and fills by its own kind: sparse, straight
+rows instead of a dense cover. Each grown face is a cover; one Ctrl+Z takes it
+all back.</p>
+<h3 id="collapse-a-fillet-or-chamfer">Collapse a fillet or chamfer<a class="headerlink" href="#collapse-a-fillet-or-chamfer" title="Permanent link">&para;</a></h3>
+<p><strong>Only fillets or chamfers selected</strong>: each one disappears and the two faces it
+blended run on to meet at a <strong>sharp edge</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a closed loop (a boss's foot)</td>
+<td>one sharp edge all round</td>
+</tr>
+<tr>
+<td>an end on a third face</td>
+<td>that face's border turns into a corner</td>
+</tr>
+<tr>
+<td>three fillets or chamfers meeting at a corner</td>
+<td>one point; select all of them (the corner piece comes along)</td>
+</tr>
+<tr>
+<td>a run collapsed part-way</td>
+<td>a gap at its end; the HUD says so, <strong>Open edges</strong> shows it</td>
+</tr>
+<tr>
+<td>Shift+<code>F</code> on a fillet that continues a collapse</td>
+<td>the collapse grows; no need to select its cover</td>
+</tr>
+</tbody>
+</table>
+<p>The new edge is sharp and a UV seam at <strong>Commit</strong>. The CAD source keeps the
+fillet; only the retopo changes. <code>X</code> on the cover brings the fillets back.</p>
+<p>Refused, with the reason in the HUD: faces almost tangent (use Alt+<code>F</code>), a
+fillet too wide to be an edge, a frozen patch (unfreeze first), a tube beside
+part of the strip.</p>
+<div class="admonition warning">
+<p class="admonition-title">Two neighbouring collapses</p>
+<p><code>X</code> on one of two collapses that share a wall leaves that wall hanging.
+Delete the patches beside it (<code>X</code>) and fill them again.</p>
+</div>
+<h2 id="smart-fill-knobs-g-r-s-d-and-w">Smart fill knobs: G / R / S / D and W<a class="headerlink" href="#smart-fill-knobs-g-r-s-d-and-w" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Smart fill only</p>
+<p>Quad, Loft and frozen patches refuse these keys and say why. Steer them
+from their <a href="../curve/">curves</a>.</p>
+</div>
+<p><strong><code>G</code> / <code>R</code> / <code>S</code> / <code>D</code></strong> open an on-surface gizmo:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>G</code></td>
+<td>slides the grid as it is laid</td>
+</tr>
+<tr>
+<td><code>R</code></td>
+<td>rotates the flow; the grid is laid anew at the new angle, so rows reach the walls</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>spreads the nodes along U/V, count unchanged</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>interior node count per axis. Drag past the minimum and the axis becomes a <strong>loft</strong> (<a href="../fills/#the-loft-terminal-rungs">Fill types</a>); drag up to undo</td>
+</tr>
+</tbody>
+</table>
+<p>Drag a handle (U/V arrow, ball, corner square for both), or press the key twice
+(<code>gg</code>, <code>rr</code>…) to drive it from the cursor. Another key confirms the drag.</p>
+<p>An untouched Smart fill patch picks the cleanest grid offset on its first fill;
+your <code>G</code> adds to it. A built patch keeps its grid when a span or a neighbour
+changes; <code>F</code> lays it anew.</p>
+<p><strong><code>W</code> — flow guide.</strong> Drag a line: it sets the flow direction, adds no edge and
+may leave the patch. Ctrl at an end snaps to a vertex. Draw again to replace;
+the clear button next to <strong>Flow</strong> removes it.</p>
+<p><strong>Shift+<code>W</code> — rails.</strong> Drag boundary vertex to boundary vertex: up to four lines
+the grid must follow, so both sides get full quad rows. Rails may not cross;
+Ctrl+click deletes one; the <strong>Symmetry X</strong> button copies them to the X twin;
+the clear button next to <strong>Rails</strong> removes all.</p>
+<h3 id="g-r-s-d-on-two-or-three-patches">G / R / S / D on two or three patches<a class="headerlink" href="#g-r-s-d-on-two-or-three-patches" title="Permanent link">&para;</a></h3>
+<p>Select them and press the key: the gizmo sits on the <strong>active</strong> patch, the
+others follow with the same <strong>relative</strong> change, matched by direction in space.
+The HUD says who was skipped: frozen patches, Quad/Loft, and R on a split patch.
+Made for the 1–3 patches you are finishing, not a whole part.</p>
+<h2 id="merge">Merge<a class="headerlink" href="#merge" title="Permanent link">&para;</a></h2>
+<p>Patches are merged in <a href="#uv-mode">UV mode</a>: <code>M</code> there glues them into one UV
+island, each keeping its own fill. <code>M</code> in PATCH lays no fill; it points to UV
+mode. A merged fill from an earlier version (one fill over several patches) is
+taken apart with N-panel <strong>Fill: Parts</strong> (each patch its own fill back, glued in
+one UV island) or with <code>X</code> (each its own fill back, unglued).</p>
+<h2 id="uv-mode">UV mode<a class="headerlink" href="#uv-mode" title="Permanent link">&para;</a></h2>
+<p>Press <code>7</code> (or the pie, or the button after POINT). Each UV island of the retopo
+shows in its own colour; leaving the mode hides them. A patch with no UV shows
+grey. Here patches are glued into one UV island: each keeps its own fill, only
+the UV is shared.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LMB</strong> / drag</td>
+<td>picks a glued group whole, a plain patch alone</td>
+</tr>
+<tr>
+<td><strong><code>M</code></strong></td>
+<td>glues the selected patches into one island; a group it reaches grows, two groups unite</td>
+</tr>
+<tr>
+<td><strong>Alt+<code>M</code></strong></td>
+<td>takes the patch under the cursor out of its group</td>
+</tr>
+<tr>
+<td><strong><code>X</code></strong></td>
+<td>ungroups the selected groups, fills kept; on a plain patch it says fills are deleted in PATCH</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>back to PATCH</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Unmerge</strong> (N-panel, while a group is selected) ungroups it whole. <strong>UV
+checker</strong> (viewport button, UV mode only) draws a checker from the UVs:
+stretched cells, or cells of another size than the neighbour's, show
+distortion. It stays on or off for the session. Neither changes the mesh.</p>
+<p>A glued chain (a tube and the ring next to it) gets <strong>one seam</strong> running
+through it, kept when you rebuild or grow the group.</p>
+<p>Outside UV mode a group member is an ordinary patch: picked, filled, tweaked
+and deleted on its own; its group's UV follows. <code>F</code> and the tweaks do nothing in
+UV mode. At <strong>Commit</strong>, with <strong>Pack UV</strong> on (Finalize), every island is packed
+lying horizontally.</p>
+<h2 id="where-density-comes-from">Where density comes from<a class="headerlink" href="#where-density-comes-from" title="Permanent link">&para;</a></h2>
+<p>Quad and Loft take density from their curves (<a href="../curve/">CURVE</a>), Smart fill
+from <code>D</code> / <code>S</code>. A shared curve updates both patches, weld intact.</p>
+<p>Spans are <strong>solved once, at target creation</strong>: each arc within the preset's
+tolerance, opposite grid sides, tube rims and fillet corners equalised. Circles
+take a count from <strong>8 · 12 · 16 · 24 · 32 · 40 · 48 · 64</strong> (the wheel goes
+above freely); an arc takes its share of its circle's count, and arcs about one
+axis line up. A straight edge has 1 span. No fill changes a span by itself.</p>
+<p><strong>Detail preset</strong> (N-panel → Hardcraft, every HC mode): <strong>Low</strong>, <strong>Mid</strong>,
+<strong>High</strong> or your own (<strong>Save</strong>). On a built target a switched preset changes
+nothing until <strong>Re-solve</strong>, at the end of the same row; the HUD says so.
+<strong>Re-solve spans</strong> (also a viewport button; <em>Selection</em> in its <code>F9</code> panel)
+reruns the solve and keeps spans you set by hand.</p>
+<h3 id="spans-across-a-multi-selection">Spans across a multi-selection<a class="headerlink" href="#spans-across-a-multi-selection" title="Permanent link">&para;</a></h3>
+<p><strong>Shift+Wheel</strong> (or trackpad Shift-scroll) over several patches changes each
+one's <strong>cross</strong> curves (tube rims, fillet arcs), so a run of fillets keeps one
+count:</p>
+<ul>
+<li>a curve at <strong>span 1 stays</strong>;</li>
+<li>a patch whose cross (U) curves are all at 1 gets its <strong>V</strong> curves driven;</li>
+<li><strong>flat</strong> patches are skipped; tune them in <a href="../curve/">CURVE</a>.</li>
+</ul>
+<p>If nothing can move, the wheel says so. Over 20 patches, the rebuild waits for
+the wheel to stop.</p>
+<p><strong>Ctrl+Shift+Wheel</strong> steps the <strong>V</strong> spans the same way (a tube's V is its
+rows, set on its CAD seam). A selection with no V says so.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>F9</code> after the wheel</td>
+<td><strong>Spans U</strong> / <strong>Spans V</strong> steps; <strong>Set U</strong> / <strong>Set V</strong> an exact number (<code>0</code> = leave)</td>
+</tr>
+<tr>
+<td><strong>Shift+RMB</strong></td>
+<td>a popup at the cursor with <strong>U</strong> and <strong>V</strong>, filled with the first selected patch's spans; a changed field is set on every selected patch, a field left alone changes nothing</td>
+</tr>
+<tr>
+<td>N-panel <strong>Selection U / V</strong></td>
+<td>the same fields, same rules</td>
+</tr>
+<tr>
+<td><strong><code>E</code></strong></td>
+<td>type a number, <code>Enter</code></td>
+</tr>
+<tr>
+<td><strong>Ctrl+<code>C</code></strong> / <strong>Ctrl+<code>V</code></strong></td>
+<td>copy the hovered patch's U/V, paste onto the selection; the buffer is shared with <a href="../curve/#spans-and-contour">CURVE</a></td>
+</tr>
+</tbody>
+</table>
+<p>Viewport labels show which curves each axis drives (<strong>N-panel → Overlay → UV
+spans</strong> hides them).</p>
+<h2 id="freeze-and-reset">Freeze and Reset<a class="headerlink" href="#freeze-and-reset" title="Permanent link">&para;</a></h2>
+<p><strong>Freeze</strong> stops a patch from being rebuilt, so hand edits are safe (teal
+tint). Blender's own topology tools (the knife and loop cut in vertex, edge or
+face mode) freeze what they cut.</p>
+<p><strong>Reset</strong> unfreezes, drops every override (fill type, flow guide, G/R/S/D,
+brush strokes, inset), returns shared seams to the CAD curve and re-fills. Next
+to a <strong>frozen</strong> neighbour, the neighbour's edge wins.</p>
+<h2 id="symmetry-and-weld-preview">Symmetry and weld preview<a class="headerlink" href="#symmetry-and-weld-preview" title="Permanent link">&para;</a></h2>
+<p><strong>Alt+<code>X</code></strong> mirrors across X. Mirror and seam weld live in a Geometry Nodes
+modifier: an exact preview, nothing baked until <strong>Commit</strong>. Covers mirror the
+same way (<a href="#mirror-x-on-a-cover">Mirror-X on a cover</a>).</p>
+<p><strong>Auto-sym</strong> (N-panel, Scene, every HC mode) mirrors a patch on its first build
+when it has a strict twin across X; built patches are never touched. Otherwise
+use Alt+<code>X</code>.</p>
+<p><strong>Weld preview</strong> (viewport button) shows and edits the welded result. <strong>Merge
+Distance</strong> on the modifier is the weld tolerance; raise it if a seam does not
+close.</p>
+<h2 id="overlay">Overlay<a class="headerlink" href="#overlay" title="Permanent link">&para;</a></h2>
+<p>N-panel → Overlay picks what Hardcraft draws: available patches and curves,
+span labels, the stats HUD, the viewport buttons and their scale. <strong>Custom
+overlay</strong> (off by default) draws the retopo wire, fill and highlights itself,
+with colour schemes.</p>
+<h2 id="the-brush-separate-tool">The brush (separate tool)<a class="headerlink" href="#the-brush-separate-tool" title="Permanent link">&para;</a></h2>
+<p>Soft move and relax live on the <strong>HC Brush</strong> tool:</p>
+<table>
+<thead>
+<tr>
+<th>In HC Brush</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LMB drag</strong></td>
+<td>soft move: slides on the CAD surface; the boundary stays</td>
+</tr>
+<tr>
+<td><strong>Shift+LMB drag</strong></td>
+<td>relax: hold still to keep relaxing</td>
+</tr>
+<tr>
+<td><strong>Shift+Wheel</strong></td>
+<td>radius (between strokes; during one, plain Wheel)</td>
+</tr>
+<tr>
+<td><strong>Ctrl+Wheel</strong> <em>(during a stroke)</em></td>
+<td>falloff</td>
+</tr>
+</tbody>
+</table>
+<p>Strength is the header slider, scaled by pen pressure; <strong>Symmetry X</strong> mirrors
+strokes. Strokes replay on re-fill; <code>F</code> on a brushed patch clears them, spans
+and splits stay.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      GPL-3.0-or-later
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.follow", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>
