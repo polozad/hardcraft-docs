@@ -1,0 +1,62 @@
+/* Minimal deltas only — Material's defaults carry the rest. */
+
+/* Hand-authored diagrams follow the theme instead of baking a background. */
+.hc-diagram {
+  width: 100%;
+  max-width: 46rem;
+  height: auto;
+  margin: 1.2rem 0;
+  color: var(--md-default-fg-color);
+}
+.hc-diagram text {
+  fill: currentColor;
+  font-family: var(--md-text-font-family), sans-serif;
+  font-size: 12px;
+}
+.hc-diagram .box {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.hc-diagram .accent {
+  stroke: var(--md-accent-fg-color);
+}
+.hc-diagram .arrow {
+  stroke: currentColor;
+  stroke-width: 1.2;
+  fill: none;
+  marker-end: url(#hc-arrow);
+}
+.hc-diagram .muted {
+  opacity: 0.65;
+}
+
+/* Reference tables carry long prose in the last column — let it breathe. */
+.md-typeset table:not([class]) td:last-child {
+  min-width: 18rem;
+}
+
+/* The HC badge carries a mesh texture — Material's 1.2rem default turns it to mush. */
+.md-header__button.md-logo img {
+  height: 1.5rem;
+  width: auto;
+}
+
+/* A viewport button's icon in the text (hooks/buttons.py): the dark tile it sits on
+   in Blender, in both themes. */
+.md-typeset img.hc-btn {
+  width: 1.75em;
+  height: 1.75em;
+  padding: 0.2em;
+  margin: 0 0.15em 0 0;
+  vertical-align: -0.5em;
+  background: #2b2b2b;
+  border-radius: 0.25em;
+}
+.md-typeset td:first-child:has(img.hc-btn) {
+  white-space: nowrap;
+}
+.md-typeset td img.hc-btn {
+  width: 2em;
+  height: 2em;
+}
